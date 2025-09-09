@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // Format for NEAR AI (convert to snake_case like the working route)
+      // Format for AI Agent (convert to snake_case like the working route)
       const nonceBuffer = Buffer.from(auth.nonce, 'base64');
       const nonceString = nonceBuffer.toString('utf8');
       authForNearAI = {
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
         : (yodhaData.knowledge_areas ? yodhaData.knowledge_areas.split(', ') : ['Combat', 'Strategy'])
     };
 
-    console.log('Sending JSON payload to NEAR AI traits generator:', traitsGeneratorPayload);
+    console.log('Sending JSON payload to AI Agent traits generator:', traitsGeneratorPayload);
 
     // Use the same approach as the working /api/near-ai route
     const authString = `Bearer ${JSON.stringify(authForNearAI)}`;
@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
     const { default: OpenAI } = await import('openai');
     const openai = new OpenAI({
       baseURL: "https://api.near.ai/v1",
-      apiKey: "dummy", // NEAR AI doesn't use API keys
+      apiKey: "dummy", // AI Agent doesn't use API keys
       defaultHeaders: {
         'Authorization': authString
       }

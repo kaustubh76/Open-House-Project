@@ -996,7 +996,7 @@ export default function GurukulPage() {
         setCurrentTraits(result.newTraits);
         
         // Set AI response with analysis
-        const aiMessage = `✅ Gurukul Master has analyzed your moral choices!\n\n${result.analysis}\n\nSource: ${result.source === 'near-ai' ? 'NEAR AI Personality Updater' : 'Advanced Local Analysis'}\nAuthenticated via: ${nearAccountId}`;
+        const aiMessage = `✅ Gurukul Master has analyzed your moral choices!\n\n${result.analysis}\n\nSource: ${result.source === 'near-ai' ? 'AI Agent Personality Updater' : 'Advanced Local Analysis'}\nAuthenticated via: ${nearAccountId}`;
         setAiResponse(aiMessage);
         
         // Now call the contract to update traits with AI-generated values
@@ -1364,7 +1364,7 @@ export default function GurukulPage() {
                 )}
               </div>
 
-              {/* NEAR AI Wallet Connection Card */}
+              {/* AI Agent Wallet Connection Card */}
               <div 
                 className="arcade-card p-8 text-center"
                 style={{
@@ -1402,7 +1402,7 @@ export default function GurukulPage() {
                       className="text-xs text-blue-200 leading-relaxed"
                       style={{fontFamily: 'Press Start 2P, monospace'}}
                     >
-                      <u>FLOW</u>: Connect wallet through the connect wallet in the header
+                      <u>ARBITRUM</u>: Connect wallet through the connect wallet in the header
                     </p>
                     <p 
                       className="text-xs text-blue-200 leading-relaxed"
@@ -1419,7 +1419,7 @@ export default function GurukulPage() {
                         className="text-xs text-yellow-400"
                         style={{fontFamily: 'Press Start 2P, monospace'}}
                       >
-                        NEAR AI WALLET
+                        AI AGENT WALLET
                       </span>
                       <div className="flex items-center gap-2">
                         <div className={`w-2 h-2 rounded-full ${isNearConnected ? 'bg-green-400' : 'bg-red-400'}`}></div>
@@ -1457,7 +1457,7 @@ export default function GurukulPage() {
                         className="text-xs text-blue-300"
                         style={{fontFamily: 'Press Start 2P, monospace'}}
                       >
-                        SEPARATE FROM FLOW WALLET
+                        SEPARATE FROM ARBITRUM WALLET
                       </span>
                     </div>
                     <button
@@ -1477,7 +1477,7 @@ export default function GurukulPage() {
                       className="text-green-300 text-xs leading-relaxed"
                       style={{fontFamily: 'Press Start 2P, monospace'}}
                     >
-                      NEAR AI READY FOR MORAL ANALYSIS
+                      AI AGENT READY FOR MORAL ANALYSIS
                     </p>
                     <div className="flex items-center justify-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>

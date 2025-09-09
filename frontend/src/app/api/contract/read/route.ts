@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createPublicClient, http } from 'viem';
 import { Chain } from 'viem';
-import { anvil, flowTestnet, flowMainnet } from 'viem/chains';
+import { anvil, arbitrumSepolia, arbitrum } from 'viem/chains';
 
 // Define supported chains
 const SUPPORTED_CHAINS: Record<number, Chain> = {
-  [flowTestnet.id]: flowTestnet, // Chain ID 421614
-  [flowMainnet.id]: flowMainnet, // Chain ID 747
+  [arbitrumSepolia.id]: arbitrumSepolia, // Chain ID 421614
+  [arbitrum.id]: arbitrum, // Chain ID 42161
   [anvil.id]: anvil, // Chain ID 31337
 };
 

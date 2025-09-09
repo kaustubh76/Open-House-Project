@@ -1,4 +1,4 @@
-// Service for Yodha activation using NEAR AI authentication
+// Service for Yodha activation using AI Agent authentication
 export interface YodhaActivationData {
   name: string;
   bio: string;
@@ -55,14 +55,14 @@ class YodhaActivationService {
       const data = await response.json();
       
       if (!data.success) {
-        throw new Error(data.error || 'Unknown error from NEAR AI activation');
+        throw new Error(data.error || 'Unknown error from AI Agent activation');
       }
 
-      console.log("NEAR AI Activation Response:", data.response);
+      console.log("AI Agent Activation Response:", data.response);
       return data.response;
 
     } catch (error) {
-      console.error("Error activating Yodha with NEAR AI:", error);
+      console.error("Error activating Yodha with AI Agent:", error);
       throw error;
     }
   }

@@ -15,7 +15,7 @@ class NearAIService {
     this.openai = new OpenAI({
       baseURL: "https://api.near.ai/v1",
       apiKey: `Bearer ${JSON.stringify(auth)}`,
-      dangerouslyAllowBrowser: true, // Safe for NEAR AI since we use wallet signatures, not secret keys
+      dangerouslyAllowBrowser: true, // Safe for AI Agent since we use wallet signatures, not secret keys
     });
   }
 
@@ -35,8 +35,8 @@ class NearAIService {
         callbackUrl: auth.callbackUrl
       };
 
-      // Call our backend API route instead of calling NEAR AI directly
-      // This avoids CORS issues while following the exact NEAR AI docs on the backend
+      // Call our backend API route instead of calling AI Agent directly
+      // This avoids CORS issues while following the exact AI Agent docs on the backend
       const response = await fetch('/api/near-ai', {
         method: 'POST',
         headers: {
@@ -56,14 +56,14 @@ class NearAIService {
       const data = await response.json();
       
       if (!data.success) {
-        throw new Error(data.error || 'Unknown error from NEAR AI');
+        throw new Error(data.error || 'Unknown error from AI Agent');
       }
 
-      console.log("NEAR AI Agent Response:", data.response);
+      console.log("AI Agent Response:", data.response);
       return data.response;
 
     } catch (error) {
-      console.error("Error calling NEAR AI:", error);
+      console.error("Error calling AI Agent:", error);
       throw error;
     }
   }

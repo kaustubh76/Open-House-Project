@@ -1623,8 +1623,8 @@ export default function KurukshetraPage() {
         callback_url: authData.callback_url
       };
 
-      // Call our backend API route for NEAR AI move selection
-      console.log('🕐 Starting NEAR AI API call at:', new Date().toLocaleTimeString());
+      // Call our backend API route for AI Agent move selection
+      console.log('🕐 Starting AI Agent API call at:', new Date().toLocaleTimeString());
       console.log('Sending request to /api/near-ai-moves with:', {
         auth: authForApi,
         prompt: promptString,
@@ -1643,7 +1643,7 @@ export default function KurukshetraPage() {
         })
       });
 
-      console.log('🕐 NEAR AI API response received at:', new Date().toLocaleTimeString());
+      console.log('🕐 AI Agent API response received at:', new Date().toLocaleTimeString());
       console.log('Response status:', response.status, response.statusText);
 
       if (!response.ok) {
@@ -1656,10 +1656,10 @@ export default function KurukshetraPage() {
       console.log('Raw API response:', data);
 
       if (!data.success) {
-        throw new Error(data.error || 'Unknown error from NEAR AI move selector');
+        throw new Error(data.error || 'Unknown error from AI Agent move selector');
       }
 
-      console.log("NEAR AI Move Selector Response:", data.response);      // Parse the AI response to extract moves and execute battle
+      console.log("AI Agent Move Selector Response:", data.response);      // Parse the AI response to extract moves and execute battle
       try {
         const aiResponse = JSON.parse(data.response);
         console.log('Parsed AI response:', aiResponse);
@@ -2368,7 +2368,7 @@ const ArenaModal = ({
                   className="text-xs text-yellow-300 mt-2 max-w-md mx-auto leading-relaxed"
                   style={ { fontFamily: 'Press Start 2P, monospace' } }
                 >
-                  Note: Players should only place bets after the round counter updates. NEAR AI&apos;s response, blockchain validation, and their synchronization with the timer above can sometimes vary.
+                  Note: Players should only place bets after the round counter updates. AI Agent&apos;s response, blockchain validation, and their synchronization with the timer above can sometimes vary.
                 </div>
                 <div
                   className="text-sm text-blue-400 mt-1"

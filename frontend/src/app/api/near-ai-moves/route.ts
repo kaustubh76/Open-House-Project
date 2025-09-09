@@ -1,19 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(request: NextRequest) {
-  console.log('NEAR AI Moves API: Received request');
+  console.log('AI Agent Moves API: Received request');
   
   try {
     const body = await request.json();
-    console.log('NEAR AI Moves API: Request body keys:', Object.keys(body));
+    console.log('AI Agent Moves API: Request body keys:', Object.keys(body));
     const { auth, prompt, assistantId } = body;
 
-    console.log('NEAR AI Moves API: assistantId =', assistantId);
-    console.log('NEAR AI Moves API: auth keys =', auth ? Object.keys(auth) : 'no auth');
-    console.log('NEAR AI Moves API: prompt length =', prompt ? prompt.length : 'no prompt');
+    console.log('AI Agent Moves API: assistantId =', assistantId);
+    console.log('AI Agent Moves API: auth keys =', auth ? Object.keys(auth) : 'no auth');
+    console.log('AI Agent Moves API: prompt length =', prompt ? prompt.length : 'no prompt');
 
     if (!auth || !prompt || !assistantId) {
-      console.error('NEAR AI Moves API: Missing required fields');
+      console.error('AI Agent Moves API: Missing required fields');
       return NextResponse.json(
         { error: 'Missing auth, prompt, or assistantId' },
         { status: 400 }
@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
 
     // Validate auth structure
     if (!auth.signature || !auth.account_id || !auth.public_key) {
-      console.error('NEAR AI Moves API: Invalid auth structure');
+      console.error('AI Agent Moves API: Invalid auth structure');
       return NextResponse.json(
         { error: 'Invalid auth structure - missing signature, account_id, or public_key' },
         { status: 400 }
@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
     // Initialize the OpenAI client on the server side
     const { default: OpenAI } = await import('openai');
     
-    // For NEAR AI, we need to format the auth object to match their expected format
+    // For AI Agent, we need to format the auth object to match their expected format
     const authForNearAI = {
       signature: auth.signature,
       account_id: auth.account_id,
@@ -45,11 +45,11 @@ export async function POST(request: NextRequest) {
     
     const authString = `Bearer ${JSON.stringify(authForNearAI)}`;
     
-    console.log('NEAR AI Moves API: Formatted auth string length =', authString.length);
+    console.log('AI Agent Moves API: Formatted auth string length =', authString.length);
     
     const openai = new OpenAI({
       baseURL: "https://api.near.ai/v1",
-      apiKey: "dummy", // NEAR AI doesn't use API keys
+      apiKey: "dummy", // AI Agent doesn't use API keys
       defaultHeaders: {
         'Authorization': authString
       }
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
 
     // Try calling the assistant directly instead of using threads
     try {
-      console.log('NEAR AI Moves API: Attempting direct chat completion with assistantId:', assistantId);
+      console.log('AI Agent Moves API: Attempting direct chat completion with assistantId:', assistantId);
       
       // Method 1: Try chat completions format with the assistant
       const chatResponse = await fetch("https://api.near.ai/v1/chat/completions", {

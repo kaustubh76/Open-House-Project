@@ -101,10 +101,10 @@ RESPONSE FORMAT (JSON only):
 Provide only the JSON response without any additional text or formatting. The trait values should be realistic improvements based on the moral choices made.
 `;
 
-    // Initialize the OpenAI client for NEAR AI
+    // Initialize the OpenAI client for AI Agent
     const { default: OpenAI } = await import('openai');
     
-    // Format auth object for NEAR AI
+    // Format auth object for AI Agent
     const nonceBuffer = Buffer.from(auth.nonce, 'base64');
     const nonceString = nonceBuffer.toString('utf8');
     const authForNearAI = {
@@ -132,7 +132,7 @@ Provide only the JSON response without any additional text or formatting. The tr
 
     // Try Method 1: Direct chat completions
     try {
-      console.log('🤖 Attempting direct chat completion with NEAR AI...');
+      console.log('🤖 Attempting direct chat completion with AI Agent...');
       const chatResponse = await fetch("https://api.near.ai/v1/chat/completions", {
         method: 'POST',
         headers: {
@@ -168,7 +168,7 @@ Provide only the JSON response without any additional text or formatting. The tr
     // Try Method 2: Threads approach if direct method failed
     if (!aiResponse) {
       try {
-        console.log('🧵 Attempting threads approach with NEAR AI...');
+        console.log('🧵 Attempting threads approach with AI Agent...');
         const thread = await openai.beta.threads.create();
 
         await openai.beta.threads.messages.create(

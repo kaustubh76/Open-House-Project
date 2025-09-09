@@ -23,25 +23,25 @@ export async function POST(request: NextRequest) {
     // Initialize the OpenAI client on the server side
     const { default: OpenAI } = await import('openai');
     
-    // For NEAR AI, we need to format the auth object to match their expected format
+    // For AI Agent, we need to format the auth object to match their expected format
     // The nonce should be sent as the original string from the Buffer
     const nonceBuffer = Buffer.from(auth.nonce, 'base64');
     const nonceString = nonceBuffer.toString('utf8'); // Convert back to original string
     const authForNearAI = {
       signature: auth.signature,
-      account_id: auth.accountId, // NEAR AI expects snake_case
-      public_key: auth.publicKey, // NEAR AI expects snake_case
+      account_id: auth.accountId, // AI Agent expects snake_case
+      public_key: auth.publicKey, // AI Agent expects snake_case
       message: auth.message,
       nonce: nonceString, // Use original string format (32 digit string)
       recipient: auth.recipient,
-      callback_url: auth.callbackUrl // NEAR AI expects snake_case
+      callback_url: auth.callbackUrl // AI Agent expects snake_case
     };
     
     const authString = `Bearer ${JSON.stringify(authForNearAI)}`;
     
     const openai = new OpenAI({
       baseURL: "https://api.near.ai/v1",
-      apiKey: "dummy", // NEAR AI doesn't use API keys
+      apiKey: "dummy", // AI Agent doesn't use API keys
       defaultHeaders: {
         'Authorization': authString
       }
@@ -152,9 +152,9 @@ export async function POST(request: NextRequest) {
       );
     }
   } catch (error) {
-    console.error("Server: Error calling NEAR AI:", error);
+    console.error("Server: Error calling AI Agent:", error);
     return NextResponse.json(
-      { error: `Failed to call NEAR AI: ${error instanceof Error ? error.message : 'Unknown error'}` },
+      { error: `Failed to call AI Agent: ${error instanceof Error ? error.message : 'Unknown error'}` },
       { status: 500 }
     );
   }

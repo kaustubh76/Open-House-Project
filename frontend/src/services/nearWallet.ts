@@ -131,7 +131,7 @@ class NearWalletService {
     // Generate nonce based on current time in milliseconds and
     // pad it with zeros to ensure its exactly 32 bytes in length
     const nonce = Buffer.from(Date.now().toString().padStart(32, '0'));
-    const recipient = "api.near.ai"; // NEAR AI recipient
+    const recipient = "api.near.ai"; // AI Agent service endpoint
     const callbackUrl = window.location.origin; // Current domain as callback
 
     console.log("Signing message with params:", {
@@ -175,7 +175,7 @@ class NearWalletService {
     if (!this.isConnected()) {
       await this.connectWallet();
     }
-    return await this.signMessage("Login to NEAR AI");
+    return await this.signMessage("Login to AI Agent");
   }
 
   async disconnectWallet(): Promise<void> {

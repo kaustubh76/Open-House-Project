@@ -45,7 +45,7 @@ interface UpdateYodhaResponse {
 
 export async function POST(request: NextRequest): Promise<NextResponse<UpdateYodhaResponse | { error: string }>> {
   try {
-    console.log('🎯 Starting NEAR AI Yodha trait update process...');
+    console.log('🎯 Starting AI Agent Yodha trait update process...');
     
     const body: UpdateYodhaRequest = await request.json();
     const { tokenId, currentTraits, moralChoices, nearAuth } = body;
@@ -62,12 +62,12 @@ export async function POST(request: NextRequest): Promise<NextResponse<UpdateYod
       console.log(`📝 Signed message: ${nearAuth.message}`);
     }
 
-    // Use NEAR AI with the specific agent and wallet authentication
+    // Use AI Agent with the specific agent and wallet authentication
     let traits = await tryNearAI(moralChoices, currentTraits, nearAuth);
     let strategy = 'NEAR_AI';
     
     if (!traits) {
-      console.log('🚀 NEAR AI failed, using intelligent local analysis...');
+      console.log('🚀 AI Agent failed, using intelligent local analysis...');
       traits = generateIntelligentLocalAnalysis(moralChoices, currentTraits);
       strategy = 'LOCAL_INTELLIGENT';
     }
@@ -95,7 +95,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<UpdateYod
 
 async function tryNearAI(moralChoices: MoralChoice[], currentTraits: CurrentTraits, nearAuth?: NearAuth): Promise<CurrentTraits | null> {
   try {
-    console.log('🔄 Attempting NEAR AI psychological analysis...');
+    console.log('🔄 Attempting AI Agent psychological analysis...');
     
     const nearAccountId = process.env.NEAR_AGENT_ACCOUNT_ID;
     const nearPrivateKey = process.env.NEAR_AGENT_PRIVATE_KEY;
@@ -107,7 +107,7 @@ async function tryNearAI(moralChoices: MoralChoice[], currentTraits: CurrentTrai
 
     console.log(`🔐 Using NEAR account: ${nearAccountId}`);
 
-    // Initialize OpenAI client for NEAR AI
+    // Initialize OpenAI client for AI Agent
     const openai = new OpenAI({
       baseURL: 'https://api.near.ai/v1',
       apiKey: nearPrivateKey
@@ -115,9 +115,9 @@ async function tryNearAI(moralChoices: MoralChoice[], currentTraits: CurrentTrai
 
     // Fix the model path - use only the agent name without duplication
     const model = `${nearAccountId}/personality-analyzer/latest`;
-    console.log(`🤖 Using NEAR AI personality analyzer: ${model}`);
+    console.log(`🤖 Using AI Agent personality analyzer: ${model}`);
 
-    // Format the payload for NEAR AI agent with wallet authentication
+    // Format the payload for AI Agent with wallet authentication
     const nearAIPayload = {
       agent_request: {
         moral_choices: moralChoices.map(choice => ({
@@ -145,7 +145,7 @@ async function tryNearAI(moralChoices: MoralChoice[], currentTraits: CurrentTrai
       } : null
     };
 
-    console.log(`📤 NEAR AI Payload:`, JSON.stringify(nearAIPayload, null, 2));
+    console.log(`📤 AI Agent Payload:`, JSON.stringify(nearAIPayload, null, 2));
 
     const completion = await openai.chat.completions.create({
       model: model,
@@ -159,13 +159,13 @@ async function tryNearAI(moralChoices: MoralChoice[], currentTraits: CurrentTrai
 
     if (completion.choices?.[0]?.message?.content) {
       const response = completion.choices[0].message.content;
-      console.log(`🧠 NEAR AI Response: ${response}`);
+      console.log(`🧠 AI Agent Response: ${response}`);
       return parseAIResponse(response, currentTraits);
     }
 
     return null;
   } catch (error) {
-    console.error(`❌ NEAR AI failed:`, error);
+    console.error(`❌ AI Agent failed:`, error);
     return null;
   }
 }
@@ -329,7 +329,7 @@ function parseAIResponse(response: string, fallbackTraits: CurrentTraits): Curre
 
 async function generateTraitSignature(tokenId: string, traits: CurrentTraits): Promise<string> {
   try {
-    // Get NEAR AI private key from environment
+    // Get AI Agent private key from environment
     const nearPrivateKey = process.env.NEAR_AI_PRIVATE_KEY;
     if (!nearPrivateKey) {
       throw new Error('NEAR_AI_PRIVATE_KEY not configured');

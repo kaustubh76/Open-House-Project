@@ -55,7 +55,7 @@ const TokenExchangeCard = ({
           abi: rannTokenAbi,
           functionName: 'mint',
           args: [amountInWei],
-          value: amountInWei, // Send ETH/FLOW equivalent to mint amount
+          value: amountInWei, // Send ETH equivalent to mint amount
         });
       } else {
         // Call burn function
@@ -546,9 +546,9 @@ export default function HomePage() {
               {/* Mint RANN Tokens */}
               <TokenExchangeCard 
                 title="MINT RANN"
-                description="CONVERT FLOW TO RANN"
+                description="CONVERT ETH TO RANN"
                 icon="⚡"
-                fromToken="FLOW"
+                fromToken="ETH"
                 toToken="RANN"
                 rate="1:1"
                 type="mint"
@@ -557,10 +557,10 @@ export default function HomePage() {
               {/* Burn RANN Tokens */}
               <TokenExchangeCard 
                 title="BURN RANN"
-                description="CONVERT RANN TO FLOW"
+                description="CONVERT RANN TO ETH"
                 icon="🔥"
                 fromToken="RANN"
-                toToken="FLOW"
+                toToken="ETH"
                 rate="1:1"
                 type="burn"
               />
